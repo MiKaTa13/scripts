@@ -1,0 +1,7 @@
+#!/usr/local/bin/bash
+# Take screenshot.
+# Depencies: slop imagemagick.
+imagefile=~/Pictures/Screenshots/screenshot.$(date +%d%m%y-%H_%M_%S).png
+slop=$(slop --color=0,128,0 --format "%g") || exit 1
+read -r selection <<< "$slop"
+import -window root -crop "$selection" "$imagefile"
